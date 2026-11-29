@@ -1,7 +1,20 @@
 # clt-calculators-web
 
 Calculators for Brazilian CLT payroll, shared as a public site. Everything is calculated in
-the browser: there is no API, no database, no login and no stored state.
+the browser: there is no API, no database, no login and no stored state. Next.js, React and
+Tailwind; the versions are in `package.json`.
+
+## Rules
+
+What has to hold when a file is touched is in `.claude/rules/`. A rule with `paths:` loads when a
+matching file is read or written; a file that does not exist yet loads its rule only as it is
+written, too late for the first draft: **read the rule before creating one.**
+
+| Rule | Files | Holds |
+|---|---|---|
+| `ui.md` | every `.tsx` and `.css` under `src/` | Screen conventions, and the floor measured before a front-end PR |
+| `code.md` | the same, and `tailwind.config.ts` | How a theme color is named |
+| `slot.md` | always loaded | What a slot never touches, and how it runs the web |
 
 ## Commands
 
@@ -48,21 +61,6 @@ its commands in `package.json`.
    source (an official example, a reference implementation), never from the code under test.
 2. Build `src/features/<name>/` and its route under `src/app/`.
 3. Add one line to `CALCULATORS` in `src/lib/calculators.ts`.
-
-## Screen conventions
-
-- **Calcular is a button, never a live result.** Changing a field afterwards keeps the last
-  result on screen, dimmed, under a "Desatualizado" notice.
-- **An explanation goes behind the field's "?"** (`help` on `Field`), never in an inline hint
-  line. A line under a control is only for state that the input produces ("= R$ 45,00 de
-  desconto").
-- **A choice between two options is `RadioOptions`**, not a segmented control.
-- **A field that usually repeats another follows it until typed in**: the base salary follows
-  the salary, the food allowance discount after the adjustment follows today's (when the
-  form starts without one; `DEFAULT_FORM` sets both).
-- **The form opens filled with `DEFAULT_FORM`**, everything but the salary, so Calcular is
-  one field away.
-- Check a screen at 1280 and 375 before a PR: no sideways scroll, no clipped label.
 
 ## The salary adjustment engine
 
